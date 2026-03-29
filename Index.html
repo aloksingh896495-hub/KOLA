@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cola AI Chatbot</title>
+    <style>
+        /* CSS: Modern & Futuristic Look */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        #chat-container {
+            width: 400px;
+            height: 500px;
+            background: #1e293b;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        #chat-window {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .message {
+            padding: 10px 15px;
+            border-radius: 10px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        .user-msg {
+            background: #38bdf8;
+            align-self: flex-end;
+            color: #0f172a;
+        }
+        .bot-msg {
+            background: #334155;
+            align-self: flex-start;
+            border: 1px solid #475569;
+        }
+        #input-area {
+            display: flex;
+            padding: 15px;
+            background: #0f172a;
+        }
+        input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+            background: #1e293b;
+            color: white;
+        }
+        button {
+            margin-left: 10px;
+            padding: 10px 20px;
+            background: #38bdf8;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background: #0ea5e9; }
+    </style>
+</head>
+<body>
+
+<div id="chat-container">
+    <div id="chat-window">
+        <div class="message bot-msg">Hello! I am Cola AI. Ask me about KOLA!</div>
+    </div>
+    <div id="input-area">
+        <input type="text" id="user-input" placeholder="Type here..." onkeypress="handleEnter(event)">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    /* JavaScript: The "Brain" of the Bot */
+    const chatWindow = document.getElementById('chat-window');
+    const userInput = document.getElementById('user-input');
+
+    function handleEnter(event) {
+        if (event.key === "Enter") sendMessage();
+    }
+
+    function sendMessage() {
+        const text = userInput.value.trim();
+        if (text === "") return;
+
+        // 1. Add User Message to screen
+        addMessage(text, 'user-msg');
+        userInput.value = "";
+
+        // 2. Logic for "KOLA" response
+        setTimeout(() => {
+            let response = "I'm not sure about that. Try asking about KOLA!";
+            
+            // Check if user mentioned KOLA (case insensitive)
+            if (text.toUpperCase().includes("KOLA")) {
+                response = "KOLA is your advanced AI assistant! Smart, fast, and always ready to help you with coding and studies.";
+            }
+
+            addMessage(response, 'bot-msg');
+        }, 500); // Small delay to feel real
+    }
+
+    function addMessage(text, className) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `message ${className}`;
+        msgDiv.innerText = text;
+        chatWindow.appendChild(msgDiv);
+        chatWindow.scrollTop = chatWindow.scrollHeight; // Auto-scroll to bottom
+    }
+</script>
+
+</body>
+</html>
